@@ -2,8 +2,9 @@ using System;
 using System.Windows.Forms;
 using Microsoft.VisualBasic;
 class Program
-{
-    // функція для введення double з діалогового вікна
+{   // Програма для обчислення значення за формулою
+
+    // введення дійсного числа з перевіркою
     static bool InputDouble(ref double x, string msg)
     {
         string s = x.ToString();
@@ -23,7 +24,7 @@ class Program
         }
         return true;
     }
-    // обчислення за формулою
+    // обчислення значення за формулою
     static double Calculate(double x, double y, double z)
     {
         double s = Math.Log(Math.Abs(x - y)) / 76.0
@@ -34,14 +35,13 @@ class Program
     static void Main()
     {
         double x = 1.5, y = 0.1, z = 0.5;
-
     Povtor:
         if (!InputDouble(ref x, "Введіть x:")) return;
         if (!InputDouble(ref y, "Введіть y:")) return;
         if (!InputDouble(ref z, "Введіть z:")) return;
 
         double S = Calculate(x, y, z);
-
+        
         if (MessageBox.Show(
             $"При x={x}, y={y}, z={z}\nS = {S}",
             "Результат обчислень",
